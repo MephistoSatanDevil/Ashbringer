@@ -1,0 +1,1436 @@
+BACKUP ~P5F\backup~ 
+AUTHOR ~Palin
+        e-mail 373945219@qq.com~
+
+
+VERSION ~v1.0~
+
+AUTO_EVAL_STRINGS
+
+AUTO_TRA ~%MOD_FOLDER%/tra/%s~
+
+ALWAYS
+	
+	ACTION_DEFINE_ASSOCIATIVE_ARRAY character_set BEGIN
+		schinese => CP936
+		tschinese => CP950
+		czech => CP1250
+		polish => CP1250
+		polski => CP1250
+		english => CP1252
+		american => CP1252
+		french => CP1252
+		francais => CP1252
+		german => CP1252
+		deutsch => CP1252
+		italian => CP1252
+		italiano => CP1252
+		spanish => CP1252
+		castilian => CP1252
+		espanol => CP1252
+		castellano => CP1252
+		japanese => CP932
+		korean => CP949
+	END
+	
+	ACTION_DEFINE_ARRAY utf8convert BEGIN END
+	ACTION_DEFINE_ARRAY utf8noconvert BEGIN END
+	ACTION_DEFINE_ARRAY utf8reload BEGIN ~setup~ END
+	
+	ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+		ACTION_IF ~%WEIDU_OS%~ STR_EQ ~WIN32~ THEN BEGIN
+			MKDIR ~%MOD_FOLDER%/tra/ee/%LANGUAGE%~
+			COPY ~%MOD_FOLDER%/tra/%LANGUAGE%/setup.tra~ ~%MOD_FOLDER%/tra/ee/%LANGUAGE%/setup.tra~
+			COPY ~%MOD_FOLDER%/tra/%LANGUAGE%/p5f_lv.tra~ ~%MOD_FOLDER%/tra/ee/%LANGUAGE%/p5f_lv.tra~
+			LAF HANDLE_CHARSETS 
+				INT_VAR
+        infer_charsets = 1
+		from_utf8 =1
+				STR_VAR 
+					tra_path = EVAL ~%MOD_FOLDER%/tra/ee~
+                    iconv_path = EVAL ~%MOD_FOLDER%/iconv~ 
+					charset_table=character_set
+					convert_array=utf8convert
+					noconvert_array=utf8noconvert
+					reload_array=utf8reload
+			END
+		END ELSE BEGIN
+			LAF HANDLE_CHARSETS 
+				INT_VAR
+					infer_charset = 1
+				STR_VAR
+					tra_path = EVAL ~%MOD_FOLDER%/tra/ee~
+					charset_table=character_set
+					convert_array=utf8convert
+					noconvert_array=utf8noconvert
+					reload_array=utf8reload
+			END	
+		END
+	END
+	
+END
+
+LANGUAGE  ~Simplified Chinese~	~schinese~  ~P5F/tra/schinese/setup.tra~
+                     
+
+BEGIN  @0
+
+AT_INTERACTIVE_EXIT ~VIEW P5F/README.txt~
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+	INCLUDE ~P5F/lib/fl#add_kit_ee.tpa~
+		
+
+//宗派名称(kitlist)
+ADD_KIT ~P5F~
+
+//可用武器(clasweap.2da)    
+~P5F 1 0 1 1 0 1 0 0~
+
+//武器熟练(weapprof.2da)
+~P5F 0 0 0 0 1 1 0 1 0 0 0 0 0 0 0 1 1 1 0 0 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+
+//属性要求(abclasrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//属性修正(abclsmod.2da)     
+~P5F 0 0 0 0 0 0~
+
+//转职要求2(abdcdsrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//转职要求1(abdcscrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//可选阵营(alignmnt.2da)
+~P5F 0 0 0 0 0 0 1 1 1~
+
+//可转职业(dualclas.2da)
+~P5F 0 0 0 0 0 0~
+
+//特殊能力2da位置(clabdrd)
+~P5F\2da\clabP5F.2da~
+
+//适用种族(kittable)
+~K_C_H K_C_D K_C_G K_C_E K_C_HE K_F_HL K_C_HO~
+
+//禁用物品及职业类型(kitlist)     
+~0x00000010 3~
+
+//高等级能力2DA文件名称(LUABBR)
+~P5F~
+
+//TOB初始装备
+~CHAN09 * HELM07 BAG26 RING06 RING31 * BOOT01 AMUL20 BRAC10 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 STAF08~
+	SAY @10
+	SAY @10
+	SAY @11
+	
+	LAF fl#add_kit_ee
+	  STR_VAR
+	    kit_name = P5F
+	    clswpbon = ~0 0 3~
+	    hpclass = ~HPPRS~
+	    clsrcreq = ~1 1 1 0 0 0 0~
+	    numwslot = 2
+	    clascolr = ~25 83 66 28 23~
+	END
+	
+END ELSE BEGIN
+
+//宗派名称(kitlist)
+ADD_KIT ~P5F~
+
+//可用武器(clasweap.2da)    
+~P5F 1 0 1 1 0 1 0 0~
+
+//武器熟练(weapprof.2da)
+~P5F 0 0 0 0 1 1 0 1 0 0 0 0 0 0 0 1 1 1 0 0 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+
+//属性要求(abclasrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//属性修正(abclsmod.2da)     
+~P5F 0 0 0 0 0 0~
+
+//转职要求2(abdcdsrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//转职要求1(abdcscrq.2da)
+~P5F 0 0 0 16 16 0~
+
+//可选阵营(alignmnt.2da)
+~P5F 0 0 0 0 0 0 1 1 1~
+
+//可转职业(dualclas.2da)
+~P5F 0 0 0 0 0 0~
+
+//特殊能力2da位置(clabdrd)
+~P5F\2da\clabP5F.2da~
+
+//适用种族(kittable)
+~K_C_H K_C_D K_C_G K_C_E K_C_HE K_F_HL K_C_HO~
+
+//禁用物品及职业类型(kitlist)     
+~0x00000010 3~
+
+//高等级能力2DA文件名称(LUABBR)
+~P5F~
+
+//TOB初始装备
+~CHAN09 * HELM07 BAG26 RING06 RING31 * BOOT01 AMUL20 BRAC10 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 STAF08~
+	SAY @10
+	SAY @10
+	SAY @11
+
+END
+
+//2da
+
+COPY ~P5F/2da~ ~override~
+
+//bam
+
+COPY ~P5F/bam~ ~override~
+
+
+//eff
+
+COPY ~P5F/eff~ ~override~
+
+//pro
+
+COPY ~P5F/pro~ ~override~
+
+//*********************************
+//**********扩展projectile*********
+//*********************************
+ADD_PROJECTILE      ~P5F/pro/P5FFB15.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FFB20.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FFB35.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FF08NS.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FF15NS.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FAR15.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA20NS.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA10NP.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA15NP.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA20NP.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA60NP.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA20PA.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FA60PA.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FCLOUD.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FCLDKL.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FWEB.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FGTRAP.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FSWARM.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FDLFB.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FHOLD.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FSPKFI.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FSPK20.pro~
+ADD_PROJECTILE      ~P5F/pro/P5FINCLD.pro~
+
+
+COPY ~P5F/pro/P5FSPK20.pro~    ~override~
+WRITE_SHORT   0x21a ~%P5FSPKFI%~
+
+//itm
+
+COPY ~P5F/itm/P5FSORB.itm~ ~override~
+SAY NAME2 @651
+COPY ~P5F/itm/P5FINCLD.itm~ ~override~
+WRITE_SHORT   0x9c ~%P5FINCLD%~
+SAY NAME2 @851
+COPY ~P5F/itm/P5FAVAT.itm~ ~override~
+SAY NAME2 @3004
+
+//cre
+COPY ~P5F/cre/P5FBUSUN.cre~ ~override~
+SAY NAME1  @3006
+SAY NAME2  @3006
+//**************************
+//*********.SPL文件*********
+//**************************
+COPY ~P5F/spl/P5FRST.spl~     ~override~
+SAY NAME1 @50
+COPY ~P5F/spl/P5FIN04.spl~     ~override~
+SAY NAME1 @51
+
+
+COPY ~P5F/spl/P5FP101.spl~     ~override~
+COPY ~P5F/spl/P5FP102.spl~     ~override~
+COPY ~P5F/spl/P5FP103.spl~     ~override~
+COPY ~P5F/spl/P5FP104.spl~     ~override~
+SAY UNIDENTIFIED_DESC @102
+COPY ~P5F/spl/P5FP105.spl~     ~override~
+SAY NAME1 @109
+SAY UNIDENTIFIED_DESC @110
+COPY ~P5F/spl/P5FP106.spl~     ~override~
+SAY NAME1 @111
+SAY UNIDENTIFIED_DESC @112
+COPY ~P5F/spl/P5FP107.spl~     ~override~
+SAY NAME1 @113
+SAY UNIDENTIFIED_DESC @114
+COPY ~P5F/spl/P5FP108.spl~     ~override~
+COPY ~P5F/spl/P5FP109.spl~     ~override~
+SAY NAME1 @117
+SAY UNIDENTIFIED_DESC @118
+
+COPY ~P5F/spl/P5FA101.spl~     ~override~
+SAY NAME1 @151
+SAY UNIDENTIFIED_DESC @152
+COPY ~P5F/spl/P5FA102.spl~     ~override~
+SAY NAME1 @153
+SAY UNIDENTIFIED_DESC @154
+
+COPY ~P5F/spl/P5FP201.spl~     ~override~
+SAY NAME1 @201
+SAY UNIDENTIFIED_DESC @202
+COPY ~P5F/spl/P5FP202.spl~     ~override~
+COPY ~P5F/spl/P5FP203.spl~     ~override~
+COPY ~P5F/spl/P5FP204.spl~     ~override~
+
+COPY ~P5F/spl/P5FP206.spl~     ~override~
+SAY NAME1 @211
+SAY UNIDENTIFIED_DESC @212
+COPY ~P5F/spl/P5FP207.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FF08NS%~
+WRITE_SHORT   0xc0 ~%P5FF08NS%~
+WRITE_SHORT   0xe8 ~%P5FF08NS%~
+SAY NAME1 @213
+SAY UNIDENTIFIED_DESC @214
+COPY ~P5F/spl/P5FP208.spl~     ~override~
+SAY NAME1 @215
+SAY UNIDENTIFIED_DESC @216
+COPY ~P5F/spl/P5FP209.spl~     ~override~
+SAY NAME1 @217
+SAY UNIDENTIFIED_DESC @218
+COPY ~P5F/spl/P5FP210.spl~     ~override~
+SAY NAME1 @219
+SAY UNIDENTIFIED_DESC @220
+COPY ~P5F/spl/P5FP211.spl~     ~override~
+SAY NAME1 @221
+SAY UNIDENTIFIED_DESC @222
+COPY ~P5F/spl/P5FP211A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA10NP%~
+SAY NAME1 @221
+COPY ~P5F/spl/P5FP212.spl~     ~override~
+SAY NAME1 @223
+SAY UNIDENTIFIED_DESC @224
+
+COPY ~P5F/spl/P5FA201.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FCLOUD%~
+SAY NAME1 @251
+SAY UNIDENTIFIED_DESC @252
+
+COPY ~P5F/spl/P5FA202.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FWEB%~
+SAY NAME1 @253
+SAY UNIDENTIFIED_DESC @254
+
+COPY ~P5F/spl/P5FP301.spl~     ~override~
+COPY ~P5F/spl/P5FP302.spl~     ~override~
+COPY ~P5F/spl/P5FP303.spl~     ~override~
+COPY ~P5F/spl/P5FP304.spl~     ~override~
+SAY NAME1 @307
+SAY UNIDENTIFIED_DESC @308
+COPY ~P5F/spl/P5FP305.spl~     ~override~
+COPY ~P5F/spl/P5FP306.spl~     ~override~
+SAY NAME1 @311
+SAY UNIDENTIFIED_DESC @312
+COPY ~P5F/spl/P5FP307.spl~     ~override~
+SAY NAME1 @313
+SAY UNIDENTIFIED_DESC @314
+COPY ~P5F/spl/P5FP307A.spl~     ~override~
+COPY ~P5F/spl/P5FP308.spl~     ~override~
+SAY NAME1 @315
+SAY UNIDENTIFIED_DESC @316
+COPY ~P5F/spl/P5FP308A.spl~     ~override~
+SAY NAME1 @315
+COPY ~P5F/spl/P5FP309.spl~     ~override~
+SAY NAME1 @317
+SAY UNIDENTIFIED_DESC @318
+COPY ~P5F/spl/P5FP310.spl~     ~override~
+SAY NAME1 @319
+SAY UNIDENTIFIED_DESC @320
+COPY ~P5F/spl/P5FP310A.spl~     ~override~
+SAY 0x3fe @3003
+
+COPY ~P5F/spl/P5FA301.spl~     ~override~
+SAY NAME1 @351
+SAY UNIDENTIFIED_DESC @352
+COPY ~P5F/spl/P5FA302.spl~     ~override~
+SAY NAME1 @353
+SAY UNIDENTIFIED_DESC @354
+
+COPY ~P5F/spl/P5FP401.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA20PA%~
+SAY NAME1 @401
+SAY UNIDENTIFIED_DESC @402
+COPY ~P5F/spl/P5FP402.spl~     ~override~
+SAY NAME1 @403
+SAY UNIDENTIFIED_DESC @404
+COPY ~P5F/spl/P5FP403.spl~     ~override~
+COPY ~P5F/spl/P5FP404.spl~     ~override~
+COPY ~P5F/spl/P5FP405.spl~     ~override~
+SAY NAME1 @409
+SAY UNIDENTIFIED_DESC @410
+COPY ~P5F/spl/P5FP406.spl~     ~override~
+SAY NAME1 @411
+SAY UNIDENTIFIED_DESC @412
+COPY ~P5F/spl/P5FP407.spl~     ~override~
+SAY NAME1 @413
+SAY UNIDENTIFIED_DESC @414
+COPY ~P5F/spl/P5FP408.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPKFI%~
+WRITE_SHORT   0xc0 ~%P5FSPKFI%~
+WRITE_SHORT   0xe8 ~%P5FSPKFI%~
+WRITE_SHORT   0x110 ~%P5FSPKFI%~
+SAY NAME1 @415
+SAY UNIDENTIFIED_DESC @416
+COPY ~P5F/spl/P5FP408A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPK20%~
+WRITE_SHORT   0xc0 ~%P5FSPK20%~
+WRITE_SHORT   0xe8 ~%P5FSPK20%~
+WRITE_SHORT   0x110 ~%P5FSPK20%~
+COPY ~P5F/spl/P5FP409.spl~     ~override~
+SAY NAME1 @417
+SAY UNIDENTIFIED_DESC @418
+COPY ~P5F/spl/P5FP409A.spl~     ~override~
+SAY NAME1 @417
+COPY ~P5F/spl/P5FP409B.spl~     ~override~
+SAY NAME1 @417
+COPY ~P5F/spl/P5FP409C.spl~     ~override~
+SAY NAME1 @417
+
+COPY ~P5F/spl/P5FA401.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPKFI%~
+WRITE_SHORT   0xc0 ~%P5FSPKFI%~
+WRITE_SHORT   0xe8 ~%P5FSPKFI%~
+WRITE_SHORT   0x110 ~%P5FSPKFI%~
+SAY NAME1 @451
+SAY UNIDENTIFIED_DESC @452
+COPY ~P5F/spl/P5FA401A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPK20%~
+WRITE_SHORT   0xc0 ~%P5FSPK20%~
+WRITE_SHORT   0xe8 ~%P5FSPK20%~
+WRITE_SHORT   0x110 ~%P5FSPK20%~
+COPY ~P5F/spl/P5FA401B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPK20%~
+WRITE_SHORT   0xc0 ~%P5FSPK20%~
+COPY ~P5F/spl/P5FA401C.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSPK20%~
+WRITE_SHORT   0xc0 ~%P5FSPK20%~
+COPY ~P5F/spl/P5FA402.spl~     ~override~
+SAY NAME1 @453
+SAY UNIDENTIFIED_DESC @454
+COPY ~P5F/spl/P5FA402A.spl~     ~override~
+SAY NAME1 @453
+
+COPY ~P5F/spl/P5FP501.spl~     ~override~
+SAY NAME1 @501
+SAY UNIDENTIFIED_DESC @502
+COPY ~P5F/spl/P5FP502.spl~     ~override~
+SAY NAME1 @503
+SAY UNIDENTIFIED_DESC @504
+COPY ~P5F/spl/P5FP503.spl~     ~override~
+COPY ~P5F/spl/P5FP504.spl~     ~override~
+COPY ~P5F/spl/P5FP505.spl~     ~override~
+COPY ~P5F/spl/P5FP506.spl~     ~override~
+SAY NAME1 @511
+SAY UNIDENTIFIED_DESC @512
+COPY ~P5F/spl/P5FP507.spl~     ~override~
+SAY NAME1 @513
+SAY UNIDENTIFIED_DESC @514
+COPY ~P5F/spl/P5FP507A.spl~     ~override~
+COPY ~P5F/spl/P5FP508.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FF15NS%~
+WRITE_SHORT   0xc0 ~%P5FF15NS%~
+WRITE_SHORT   0xe8 ~%P5FF15NS%~
+WRITE_SHORT   0x110 ~%P5FF15NS%~
+WRITE_SHORT   0x138 ~%P5FF15NS%~
+WRITE_SHORT   0x160 ~%P5FF15NS%~
+WRITE_SHORT   0x188 ~%P5FF15NS%~
+SAY NAME1 @515
+SAY UNIDENTIFIED_DESC @516
+COPY ~P5F/spl/P5FP509.spl~     ~override~
+SAY NAME1 @517
+SAY UNIDENTIFIED_DESC @518
+COPY ~P5F/spl/P5FP509A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA20NS%~
+WRITE_SHORT   0xc0 ~%P5FA20NS%~
+WRITE_SHORT   0xe8 ~%P5FA20NS%~
+WRITE_SHORT   0x110 ~%P5FA20NS%~
+WRITE_SHORT   0x138 ~%P5FA20NS%~
+WRITE_SHORT   0x160 ~%P5FA20NS%~
+COPY ~P5F/spl/P5FP510.spl~     ~override~
+SAY NAME1 @519
+SAY UNIDENTIFIED_DESC @520
+COPY ~P5F/spl/P5FP511.spl~     ~override~
+SAY NAME1 @521
+SAY UNIDENTIFIED_DESC @522
+COPY ~P5F/spl/P5FP511A.spl~     ~override~
+
+COPY ~P5F/spl/P5FA501.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FCLDKL%~
+WRITE_SHORT   0xc0 ~%P5FCLDKL%~
+WRITE_SHORT   0xe8 ~%P5FCLDKL%~
+WRITE_SHORT   0x110 ~%P5FCLDKL%~
+SAY NAME1 @551
+SAY UNIDENTIFIED_DESC @552
+COPY ~P5F/spl/P5FA502.spl~     ~override~
+SAY NAME1 @553
+SAY UNIDENTIFIED_DESC @554
+
+COPY ~P5F/spl/P5FP601.spl~     ~override~
+WRITE_SHORT   0x138 ~%P5FFB35%~
+WRITE_SHORT   0x160 ~%P5FFB35%~
+WRITE_SHORT   0x188 ~%P5FFB35%~
+WRITE_SHORT   0x1b0 ~%P5FFB35%~
+SAY NAME1 @601
+SAY UNIDENTIFIED_DESC @602
+COPY ~P5F/spl/P5FP602.spl~     ~override~
+COPY ~P5F/spl/P5FP603.spl~     ~override~
+COPY ~P5F/spl/P5FP604.spl~     ~override~
+SAY NAME1 @607
+SAY UNIDENTIFIED_DESC @608
+COPY ~P5F/spl/P5FP605.spl~     ~override~
+COPY ~P5F/spl/P5FP606.spl~     ~override~
+SAY NAME1 @611
+SAY UNIDENTIFIED_DESC @612
+COPY ~P5F/spl/P5FP606A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA20NP%~
+WRITE_SHORT   0xc0 ~%P5FA20NP%~
+WRITE_SHORT   0xe8 ~%P5FA20NP%~
+WRITE_SHORT   0x110 ~%P5FA20NP%~
+WRITE_SHORT   0x138 ~%P5FA20NP%~
+WRITE_SHORT   0x160 ~%P5FA20NP%~
+WRITE_SHORT   0x188 ~%P5FA20NP%~
+WRITE_SHORT   0x1b0 ~%P5FA20NP%~
+WRITE_SHORT   0x1d8 ~%P5FA20NP%~
+WRITE_SHORT   0x200 ~%P5FA20NP%~
+SAY NAME1 @611
+COPY ~P5F/spl/P5FP607.spl~     ~override~
+SAY NAME1 @613
+SAY UNIDENTIFIED_DESC @614
+COPY ~P5F/spl/P5FP607A.spl~     ~override~
+COPY ~P5F/spl/P5FP607B.spl~     ~override~
+COPY ~P5F/spl/P5FP608.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA20PA%~
+SAY NAME1 @615
+SAY UNIDENTIFIED_DESC @616
+COPY ~P5F/spl/P5FP609.spl~     ~override~
+SAY NAME1 @617
+SAY UNIDENTIFIED_DESC @618
+COPY ~P5F/spl/P5FP609A.spl~     ~override~
+SAY 0x21e @3001
+SAY 0x2ae @3002
+
+COPY ~P5F/spl/P5FA601.spl~     ~override~
+SAY NAME1 @651
+SAY UNIDENTIFIED_DESC @652
+COPY ~P5F/spl/P5FA602.spl~     ~override~
+SAY NAME1 @653
+SAY UNIDENTIFIED_DESC @654
+COPY ~P5F/spl/P5FA602A.spl~     ~override~
+SAY NAME1 @653
+COPY ~P5F/spl/P5FA602B.spl~     ~override~
+SAY NAME1 @653
+COPY ~P5F/spl/P5FA602C.spl~     ~override~
+SAY NAME1 @653
+
+COPY ~P5F/spl/P5FP701.spl~     ~override~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+WRITE_SHORT   0x138 ~%P5FFB35%~
+SAY NAME1 @701
+SAY UNIDENTIFIED_DESC @702
+COPY ~P5F/spl/P5FP702.spl~     ~override~
+COPY ~P5F/spl/P5FP703.spl~     ~override~
+COPY ~P5F/spl/P5FP704.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FGTRAP%~
+SAY NAME1 @707
+SAY UNIDENTIFIED_DESC @708
+COPY ~P5F/spl/P5FP705.spl~     ~override~
+COPY ~P5F/spl/P5FP706.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FHOLD%~
+WRITE_SHORT   0xc0 ~%P5FHOLD%~
+WRITE_SHORT   0xe8 ~%P5FHOLD%~
+WRITE_SHORT   0x110 ~%P5FHOLD%~
+WRITE_SHORT   0x138 ~%P5FHOLD%~
+WRITE_SHORT   0x160 ~%P5FHOLD%~
+WRITE_SHORT   0x188 ~%P5FHOLD%~
+SAY NAME1 @711
+SAY UNIDENTIFIED_DESC @712
+COPY ~P5F/spl/P5FP706A.spl~     ~override~
+
+COPY ~P5F/spl/P5FA701.spl~     ~override~
+SAY NAME1 @751
+SAY UNIDENTIFIED_DESC @752
+COPY ~P5F/spl/P5FA701A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FSWARM%~
+WRITE_SHORT   0xc0 ~%P5FSWARM%~
+SAY NAME1 @751
+COPY ~P5F/spl/P5FA701B.spl~     ~override~
+COPY ~P5F/spl/P5FA701C.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FAR15%~
+WRITE_SHORT   0xc0 ~%P5FAR15%~
+COPY ~P5F/spl/P5FA702.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FDLFB%~
+SAY NAME1 @753
+SAY UNIDENTIFIED_DESC @754
+
+COPY ~P5F/spl/P5FP801.spl~     ~override~
+SAY NAME1 @801
+SAY UNIDENTIFIED_DESC @802
+COPY ~P5F/spl/P5FP802.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA20NP%~
+SAY NAME1 @803
+SAY UNIDENTIFIED_DESC @804
+COPY ~P5F/spl/P5FP802A.spl~     ~override~
+SAY 0x12e @3007
+SAY 0x18e @3008
+SAY 0x1ee @3009
+SAY 0x24e @3010
+COPY ~P5F/spl/P5FP803.spl~     ~override~
+SAY UNIDENTIFIED_DESC @806
+COPY ~P5F/spl/P5FP804.spl~     ~override~
+SAY NAME1 @807
+SAY UNIDENTIFIED_DESC @808
+COPY ~P5F/spl/P5FP805.spl~     ~override~
+
+COPY ~P5F/spl/P5FA801.spl~     ~override~
+SAY NAME1 @851
+SAY UNIDENTIFIED_DESC @852
+
+COPY ~P5F/spl/P5FP901.spl~     ~override~
+SAY NAME1 @901
+SAY UNIDENTIFIED_DESC @902
+COPY ~P5F/spl/P5FP902.spl~     ~override~
+SAY NAME1 @903
+SAY UNIDENTIFIED_DESC @904
+COPY ~P5F/spl/P5FP902A.spl~     ~override~
+SAY NAME1 @903
+COPY ~P5F/spl/P5FP902B.spl~     ~override~
+SAY NAME1 @903
+COPY ~P5F/spl/P5FP902C.spl~     ~override~
+COPY ~P5F/spl/P5FP903.spl~     ~override~
+COPY ~P5F/spl/P5FP904.spl~     ~override~
+SAY NAME1 @907
+SAY UNIDENTIFIED_DESC @908
+
+ACTION_IF GAME_IS ~BGEE BG2EE EET~ THEN BEGIN
+	COPY ~P5F/spl/ee/P5FP205.spl~     ~override~
+		SAY NAME1 @209
+		SAY UNIDENTIFIED_DESC @210
+	ADD_PROJECTILE      ~P5F/pro/P5FCOMET.pro~
+	COPY ~P5F/spl/ee/P5FA901.spl~     ~override~
+		SAY NAME1 @951
+		SAY UNIDENTIFIED_DESC @952
+	COPY ~P5F/spl/ee/P5FA901A.spl~     ~override~
+		WRITE_SHORT   0x98 ~%P5FCOMET%~
+END ELSE BEGIN
+	COPY ~P5F/spl/P5FP205.spl~     ~override~
+		SAY NAME1 @209
+		SAY UNIDENTIFIED_DESC @210
+	COPY ~P5F/spl/P5FA901.spl~     ~override~
+		SAY NAME1 @951
+		SAY UNIDENTIFIED_DESC @952
+	COPY ~P5F/spl/P5FA901A.spl~     ~override~
+	COPY ~P5F/spl/P5FA901B.spl~     ~override~
+END
+
+COPY ~P5F/spl/P5FLP01.spl~     ~override~
+SAY NAME1 @2001
+SAY UNIDENTIFIED_DESC @2002
+
+COPY ~P5F/spl/P5FLP02.spl~     ~override~
+SAY NAME1 @2003
+SAY UNIDENTIFIED_DESC @2004
+
+COPY ~P5F/spl/P5FLP03.spl~     ~override~
+SAY NAME1 @2005
+SAY UNIDENTIFIED_DESC @2006
+
+COPY ~P5F/spl/P5FLP04.spl~     ~override~
+SAY NAME1 @2007
+SAY UNIDENTIFIED_DESC @2008
+COPY ~P5F/spl/P5FLP04A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA60PA%~
+SAY 0x2ae @3005
+SAY NAME1 @3005
+COPY ~P5F/spl/P5FLP04B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FA60NP%~
+SAY 0x24e @3005
+
+COPY ~P5F/spl/P5FLP05.spl~     ~override~
+SAY NAME1 @2009
+SAY UNIDENTIFIED_DESC @2010
+
+COPY ~P5F/spl/P5FLP06.spl~     ~override~
+SAY NAME1 @2011
+SAY UNIDENTIFIED_DESC @2012
+
+COPY ~P5F/spl/P5FLP07.spl~     ~override~
+SAY NAME1 @2013
+SAY UNIDENTIFIED_DESC @2014
+
+COPY ~P5F/spl/P5FLP08.spl~     ~override~
+SAY NAME1 @2015
+SAY UNIDENTIFIED_DESC @2016
+
+COPY ~P5F/spl/P5FLP09.spl~     ~override~
+SAY NAME1 @2017
+SAY UNIDENTIFIED_DESC @2018
+COPY ~P5F/spl/P5FLP09A.spl~     ~override~
+
+COPY ~P5F/spl/P5FLP10.spl~     ~override~
+SAY NAME1 @2019
+SAY UNIDENTIFIED_DESC @2020
+
+COPY ~P5F/spl/P5FLP11.spl~     ~override~
+SAY NAME1 @2021
+SAY UNIDENTIFIED_DESC @2022
+
+COPY ~P5F/spl/P5FLP12.spl~     ~override~
+SAY NAME1 @2023
+SAY UNIDENTIFIED_DESC @2024
+
+COPY ~P5F/spl/P5FLP13.spl~     ~override~
+SAY NAME1 @2025
+SAY UNIDENTIFIED_DESC @2026
+
+COPY ~P5F/spl/P5FLP14.spl~     ~override~
+SAY NAME1 @2027
+SAY UNIDENTIFIED_DESC @2028
+COPY ~P5F/spl/P5FRL01.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+SAY NAME1 @1201
+
+COPY ~P5F/spl/P5FLP15.spl~     ~override~
+SAY NAME1 @2029
+SAY UNIDENTIFIED_DESC @2030
+COPY ~P5F/spl/P5FRL02.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+SAY NAME1 @1202
+
+COPY ~P5F/spl/P5FLP16.spl~     ~override~
+SAY NAME1 @2031
+SAY UNIDENTIFIED_DESC @2032
+COPY ~P5F/spl/P5FRL03.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+SAY NAME1 @1203
+
+COPY ~P5F/spl/P5FRA01.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA02.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA03.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA04.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA05.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA06.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA07.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRA08.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB15%~
+WRITE_SHORT   0xc0 ~%P5FFB15%~
+WRITE_SHORT   0xe8 ~%P5FFB20%~
+WRITE_SHORT   0x110 ~%P5FFB20%~
+WRITE_SHORT   0x138 ~%P5FFB20%~
+
+COPY ~P5F/spl/P5FRDFB1.spl~     ~override~			//毁灭符文百分比伤害效果
+SAY 0x12e @1301
+SAY 0x15e @1302
+SAY 0x18e @1303
+COPY ~P5F/spl/P5FRDFB2.spl~     ~override~			//毁灭符文百分比伤害效果+连珠
+SAY 0x12e @1304
+SAY 0x15e @1305
+SAY 0x18e @1306
+
+COPY ~P5F/spl/P5FR000.spl~     ~override~
+WRITE_SHORT   0x2c8 ~%P5FFB35%~
+WRITE_SHORT   0x2f0 ~%P5FFB35%~
+WRITE_SHORT   0x318 ~%P5FFB35%~
+WRITE_SHORT   0x340 ~%P5FFB35%~
+WRITE_SHORT   0x368 ~%P5FFB35%~
+WRITE_SHORT   0x390 ~%P5FFB35%~
+SAY NAME1 @1000
+
+COPY ~P5F/spl/P5FR001.spl~     ~override~
+SAY NAME1 @1001
+COPY ~P5F/spl/P5FR002.spl~     ~override~
+SAY NAME1 @1002
+COPY ~P5F/spl/P5FR003.spl~     ~override~
+SAY NAME1 @1003
+COPY ~P5F/spl/P5FR004.spl~     ~override~
+SAY NAME1 @1004
+COPY ~P5F/spl/P5FR005.spl~     ~override~
+SAY NAME1 @1005
+COPY ~P5F/spl/P5FR006.spl~     ~override~
+SAY NAME1 @1006
+COPY ~P5F/spl/P5FR007.spl~     ~override~
+SAY NAME1 @1007
+COPY ~P5F/spl/P5FR008.spl~     ~override~
+SAY NAME1 @1008
+COPY ~P5F/spl/P5FR009.spl~     ~override~
+SAY NAME1 @1009
+COPY ~P5F/spl/P5FR010.spl~     ~override~
+SAY NAME1 @1010
+COPY ~P5F/spl/P5FR011.spl~     ~override~
+SAY NAME1 @1011
+COPY ~P5F/spl/P5FR012.spl~     ~override~
+SAY NAME1 @1012
+COPY ~P5F/spl/P5FR013.spl~     ~override~
+SAY NAME1 @1013
+COPY ~P5F/spl/P5FR014.spl~     ~override~
+SAY NAME1 @1014
+
+COPY ~P5F/spl/P5FR015.spl~     ~override~
+SAY NAME1 @1015
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR016.spl~     ~override~
+SAY NAME1 @1016
+COPY ~P5F/spl/P5FR016A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR017.spl~     ~override~
+SAY NAME1 @1017
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR018.spl~     ~override~
+SAY NAME1 @1018
+COPY ~P5F/spl/P5FR018A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR019.spl~     ~override~
+SAY NAME1 @1019
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR020.spl~     ~override~
+SAY NAME1 @1020
+COPY ~P5F/spl/P5FR020A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR021.spl~     ~override~
+SAY NAME1 @1021
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR022.spl~     ~override~
+SAY NAME1 @1022
+COPY ~P5F/spl/P5FR022A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR023.spl~     ~override~
+SAY NAME1 @1023
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR024.spl~     ~override~
+SAY NAME1 @1024
+COPY ~P5F/spl/P5FR024B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR025.spl~     ~override~
+SAY NAME1 @1025
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR026.spl~     ~override~
+SAY NAME1 @1026
+COPY ~P5F/spl/P5FR026B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR027.spl~     ~override~
+SAY NAME1 @1027
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR028.spl~     ~override~
+SAY NAME1 @1028
+COPY ~P5F/spl/P5FR028B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR029.spl~     ~override~
+SAY NAME1 @1029
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR030.spl~     ~override~
+SAY NAME1 @1030
+COPY ~P5F/spl/P5FR030B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+WRITE_SHORT   0xe8 ~%P5FFB35%~
+WRITE_SHORT   0x110 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR031.spl~     ~override~
+SAY NAME1 @1031
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR032.spl~     ~override~
+SAY NAME1 @1032
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR033.spl~     ~override~
+SAY NAME1 @1033
+COPY ~P5F/spl/P5FR033A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR034.spl~     ~override~
+SAY NAME1 @1034
+COPY ~P5F/spl/P5FR034A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR035.spl~     ~override~
+SAY NAME1 @1035
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR036.spl~     ~override~
+SAY NAME1 @1036
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR037.spl~     ~override~
+SAY NAME1 @1037
+COPY ~P5F/spl/P5FR037A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR038.spl~     ~override~
+SAY NAME1 @1038
+COPY ~P5F/spl/P5FR038A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR039.spl~     ~override~
+SAY NAME1 @1039
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR040.spl~     ~override~
+SAY NAME1 @1040
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR041.spl~     ~override~
+SAY NAME1 @1041
+COPY ~P5F/spl/P5FR041A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR042.spl~     ~override~
+SAY NAME1 @1042
+COPY ~P5F/spl/P5FR042A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR043.spl~     ~override~
+SAY NAME1 @1043
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR044.spl~     ~override~
+SAY NAME1 @1044
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR045.spl~     ~override~
+SAY NAME1 @1045
+COPY ~P5F/spl/P5FR045A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR046.spl~     ~override~
+SAY NAME1 @1046
+COPY ~P5F/spl/P5FR046A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR047.spl~     ~override~
+SAY NAME1 @1047
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR048.spl~     ~override~
+SAY NAME1 @1048
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR049.spl~     ~override~
+SAY NAME1 @1049
+COPY ~P5F/spl/P5FR049B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR050.spl~     ~override~
+SAY NAME1 @1050
+COPY ~P5F/spl/P5FR050B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR051.spl~     ~override~
+SAY NAME1 @1051
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR052.spl~     ~override~
+SAY NAME1 @1052
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR053.spl~     ~override~
+SAY NAME1 @1053
+COPY ~P5F/spl/P5FR053B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR054.spl~     ~override~
+SAY NAME1 @1054
+COPY ~P5F/spl/P5FR054B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR055.spl~     ~override~
+SAY NAME1 @1055
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR056.spl~     ~override~
+SAY NAME1 @1056
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR057.spl~     ~override~
+SAY NAME1 @1057
+COPY ~P5F/spl/P5FR057B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR058.spl~     ~override~
+SAY NAME1 @1058
+COPY ~P5F/spl/P5FR058B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR059.spl~     ~override~
+SAY NAME1 @1059
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR060.spl~     ~override~
+SAY NAME1 @1060
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR061.spl~     ~override~
+SAY NAME1 @1061
+COPY ~P5F/spl/P5FR061B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR062.spl~     ~override~
+SAY NAME1 @1062
+COPY ~P5F/spl/P5FR062B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+WRITE_SHORT   0xc0 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR063.spl~     ~override~
+SAY NAME1 @1063
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR064.spl~     ~override~
+SAY NAME1 @1064
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR065.spl~     ~override~
+SAY NAME1 @1065
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR066.spl~     ~override~
+SAY NAME1 @1066
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR067.spl~     ~override~
+SAY NAME1 @1067
+COPY ~P5F/spl/P5FR067A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR068.spl~     ~override~
+SAY NAME1 @1068
+COPY ~P5F/spl/P5FR068A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR069.spl~     ~override~
+SAY NAME1 @1069
+COPY ~P5F/spl/P5FR069A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR070.spl~     ~override~
+SAY NAME1 @1070
+COPY ~P5F/spl/P5FR070A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR071.spl~     ~override~
+SAY NAME1 @1071
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR072.spl~     ~override~
+SAY NAME1 @1072
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR073.spl~     ~override~
+SAY NAME1 @1073
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR074.spl~     ~override~
+SAY NAME1 @1074
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR075.spl~     ~override~
+SAY NAME1 @1075
+COPY ~P5F/spl/P5FR075A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR076.spl~     ~override~
+SAY NAME1 @1076
+COPY ~P5F/spl/P5FR076A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR077.spl~     ~override~
+SAY NAME1 @1077
+COPY ~P5F/spl/P5FR077A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR078.spl~     ~override~
+SAY NAME1 @1078
+COPY ~P5F/spl/P5FR078A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR079.spl~     ~override~
+SAY NAME1 @1079
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR080.spl~     ~override~
+SAY NAME1 @1080
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR081.spl~     ~override~
+SAY NAME1 @1081
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR082.spl~     ~override~
+SAY NAME1 @1082
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR083.spl~     ~override~
+SAY NAME1 @1083
+COPY ~P5F/spl/P5FR083A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR084.spl~     ~override~
+SAY NAME1 @1084
+COPY ~P5F/spl/P5FR084A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR085.spl~     ~override~
+SAY NAME1 @1085
+COPY ~P5F/spl/P5FR085A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR086.spl~     ~override~
+SAY NAME1 @1086
+COPY ~P5F/spl/P5FR086A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR087.spl~     ~override~
+SAY NAME1 @1087
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR088.spl~     ~override~
+SAY NAME1 @1088
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR089.spl~     ~override~
+SAY NAME1 @1089
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR090.spl~     ~override~
+SAY NAME1 @1090
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR091.spl~     ~override~
+SAY NAME1 @1091
+COPY ~P5F/spl/P5FR091A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR092.spl~     ~override~
+SAY NAME1 @1092
+COPY ~P5F/spl/P5FR092A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR093.spl~     ~override~
+SAY NAME1 @1093
+COPY ~P5F/spl/P5FR093A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR094.spl~     ~override~
+SAY NAME1 @1094
+COPY ~P5F/spl/P5FR094A.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR095.spl~     ~override~
+SAY NAME1 @1095
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR096.spl~     ~override~
+SAY NAME1 @1096
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR097.spl~     ~override~
+SAY NAME1 @1097
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR098.spl~     ~override~
+SAY NAME1 @1098
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR099.spl~     ~override~
+SAY NAME1 @1099
+COPY ~P5F/spl/P5FR099B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR100.spl~     ~override~
+SAY NAME1 @1100
+COPY ~P5F/spl/P5FR100B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR101.spl~     ~override~
+SAY NAME1 @1101
+COPY ~P5F/spl/P5FR101B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR102.spl~     ~override~
+SAY NAME1 @1102
+COPY ~P5F/spl/P5FR102B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR103.spl~     ~override~
+SAY NAME1 @1103
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR104.spl~     ~override~
+SAY NAME1 @1104
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR105.spl~     ~override~
+SAY NAME1 @1105
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR106.spl~     ~override~
+SAY NAME1 @1106
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR107.spl~     ~override~
+SAY NAME1 @1107
+COPY ~P5F/spl/P5FR107B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR108.spl~     ~override~
+SAY NAME1 @1108
+COPY ~P5F/spl/P5FR108B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR109.spl~     ~override~
+SAY NAME1 @1109
+COPY ~P5F/spl/P5FR109B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR110.spl~     ~override~
+SAY NAME1 @1110
+COPY ~P5F/spl/P5FR110B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR111.spl~     ~override~
+SAY NAME1 @1111
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR112.spl~     ~override~
+SAY NAME1 @1112
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR113.spl~     ~override~
+SAY NAME1 @1113
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR114.spl~     ~override~
+SAY NAME1 @1114
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR115.spl~     ~override~
+SAY NAME1 @1115
+COPY ~P5F/spl/P5FR115B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR116.spl~     ~override~
+SAY NAME1 @1116
+COPY ~P5F/spl/P5FR116B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR117.spl~     ~override~
+SAY NAME1 @1117
+COPY ~P5F/spl/P5FR117B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+
+COPY ~P5F/spl/P5FR118.spl~     ~override~
+SAY NAME1 @1118
+COPY ~P5F/spl/P5FR118B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR119.spl~     ~override~
+SAY NAME1 @1119
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR120.spl~     ~override~
+SAY NAME1 @1120
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR121.spl~     ~override~
+SAY NAME1 @1121
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR122.spl~     ~override~
+SAY NAME1 @1122
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR123.spl~     ~override~
+SAY NAME1 @1123
+COPY ~P5F/spl/P5FR123B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR124.spl~     ~override~
+SAY NAME1 @1124
+COPY ~P5F/spl/P5FR124B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR125.spl~     ~override~
+SAY NAME1 @1125
+COPY ~P5F/spl/P5FR125B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+COPY ~P5F/spl/P5FR126.spl~     ~override~
+SAY NAME1 @1126
+COPY ~P5F/spl/P5FR126B.spl~     ~override~
+WRITE_SHORT   0x98 ~%P5FFB35%~
+
+
+COPY ~P5F/spl/noname~     ~override~
+
+
+//dlg
+ACTION_IF GAME_IS ~BGEE BG2EE EET~ THEN BEGIN
+	COMPILE ~P5F/dlg/PFF_LV.d~
+	USING ~P5F/tra/ee/schinese/p5f_lv.tra~
+END ELSE BEGIN
+	COMPILE ~P5F/dlg/PFF_LV.d~
+	USING ~P5F/tra/schinese/p5f_lv.tra~
+END
+
+//baf
+EXTEND_TOP ~baldur.bcs~  ~P5f/baf/baldur_add.baf~      
+//ACTION_IF FILE_EXISTS ~Data/25Dialog.bif~ THEN BEGIN
+  EXTEND_TOP ~baldur25.bcs~ ~P5f\baf\baldur_add.baf~      //职业初始化
+//END
+
+COMPILE ~P5F/baf/p5f_ab.baf~
+COMPILE ~P5F/baf/P5FBUSUN.baf~
+//
+
+//AT_INTERACTIVE_EXIT ~VIEW P5F\readme.txt~
+	

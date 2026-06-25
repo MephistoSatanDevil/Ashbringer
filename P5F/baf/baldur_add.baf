@@ -1,0 +1,50 @@
+//-------------------------------
+//Kit Initialized 
+//-------------------------------
+IF
+  AreaCheck("AR0602")					//BG2/EE2开场地牢地图
+  Global("p5fstart","GLOBAL",1)
+  Global("MoveScreen","AR0602",1)		//此变量为BG2及EE2共有，开场动画结束，爱蒙加入后会设为1
+  Actionlistempty()
+THEN
+  RESPONSE #100
+		SmallWait(45)
+		SetGlobal("p5f_init","GLOBAL",1)
+//		SetGlobal("p5f_test","GLOBAL",1)
+		SetGlobal("p5frst","GLOBAL",0)
+//		DisplayStringHead(Player1,@1)
+		ActionOverride(Player1,DisplayStringHead(Myself,@1))
+		ActionOverride(Player1,ChangeAIScript("p5f_ab",OVERRIDE))
+		SetGlobal("p5f_lv","GLOBAL",1)
+		SetGlobal("p5fpray1","GLOBAL",0)
+        SetGlobal("p5fstart","GLOBAL",-1)
+END
+
+
+IF
+	!AreaCheck("AR0602")
+	Global("p5fstart","GLOBAL",1)
+	Actionlistempty()	
+THEN
+	RESPONSE #100
+		SmallWait(30)
+		SetGlobal("p5f_init","GLOBAL",1)
+//		SetGlobal("p5f_test","GLOBAL",1)
+		SetGlobal("p5frst","GLOBAL",0)
+//		DisplayStringHead(Player1,@1)
+		ActionOverride(Player1,DisplayStringHead(Myself,@1))
+		ActionOverride(Player1,ChangeAIScript("p5f_ab",OVERRIDE))
+		SetGlobal("p5f_lv","GLOBAL",1)
+		SetGlobal("p5fpray1","GLOBAL",0)
+        SetGlobal("p5fstart","GLOBAL",-1)
+END
+
+IF
+  PartyRested()
+  !Global("p5freset","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("p5freset","GLOBAL",1)
+	SetGlobal("p5frultlm","GLOBAL",0)
+    Continue()
+END

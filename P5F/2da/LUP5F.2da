@@ -1,0 +1,27 @@
+2DA V1.0
+*
+           ABILITY    ICON       STRREF     MIN_LEV    MAX_LEVEL  NUM_ALLOWED PREREQUISITE EXCLUDED_BY ALIGNMENT_RESTRICT 
+1          GA_P5FLP01 *          *          1          99         1          *          *          *          
+2          AP_P5FLP05 *          *          1          99         1          GA_P5FLP01 *          *          
+3          AP_P5FLP06 *          *          1          99         1          AP_P5FLP05 *          *          
+4          AP_P5FLP14 *          *          1          99         1          AP_P5FLP06 *          *          
+5          AP_P5FLP15 *          *          1          99         1          AP_P5FLP14 *          *          
+6          AP_P5FLP16 *          *          1          99         1          AP_P5FLP15 *          *          
+7          AP_P5FLP10 *          *          1          99         1          *          *          *          
+8          GA_P5FLP02 *          *          1          99         1          AP_P5FLP10 *          *          
+9          GA_P5FLP04 *          *          1          99         1          AP_P5FLP10 *          *          
+10         AP_P5FLP12 *          *          1          99         3          AP_P5FLP10 *          *          
+11         AP_P5FLP13 *          *          1          99         3          AP_P5FLP12 *          *          
+12         AP_P5FLP11 *          *          1          99         1          *          *          *          
+13         GA_P5FLP03 *          *          1          99         1          AP_P5FLP11 *          *          
+14         GA_P5FLP09 *          *          1          99         1          AP_P5FLP11 *          *          
+15         AP_P5FLP07 *          *          1          99         3          AP_P5FLP11 *          *          
+16         AP_P5FLP08 *          *          1          99         3          AP_P5FLP07 *          *          
+17         *          *          *          *          *          *          *          *          *          
+18         *          *          *          *          *          *          *          *          *          
+19         *          *          *          *          *          *          *          *          *          
+20         *          *          *          *          *          *          *          *          *          
+21         *          *          *          *          *          *          *          *          *          
+22         *          *          *          *          *          *          *          *          *          
+23         *          *          *          *          *          *          *          *          *          
+24         *          *          *          *          *          *          *          *          *          

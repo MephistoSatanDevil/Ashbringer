@@ -1,0 +1,106 @@
+
+
+//休息后重置秘术火球及符文火球使用次数
+IF
+  Global("p5freset","GLOBAL",1)
+THEN
+  RESPONSE #100
+	smallwait(5)
+	SetGlobal("p5fafb","GLOBAL",0)
+	SetGlobal("p5frfb","GLOBAL",0)
+	SetGlobal("p5freset","GLOBAL",0)
+//	Actionoverride(Myself,RemoveSpellRES("P5FR001"))
+    Continue()
+END
+
+//初始化
+IF	
+	Global("p5f_init","GLOBAL",1)
+THEN
+	RESPONSE #100	
+//		DisplayStringHead(Myself,@2)
+		SetGlobal("p5fafb","GLOBAL",0)
+		SetGlobal("p5frfb","GLOBAL",0)
+		SetGlobal("p5frfbd","GLOBAL",0)
+		Startdialog("PFF_LV",Myself)		
+//		SetGlobal("p5f_test","GLOBAL",2)
+		SetGlobal("p5f_init","GLOBAL",-1)
+		Continue()
+END
+
+//测试
+
+//IF	
+//	Global("p5f_lv","GLOBAL",1)
+//	Level(Myself,1)				// Level 1
+//	Actionlistempty()
+//	CombatCounter(0)
+//THEN
+//	RESPONSE #100	
+//		DisplayStringHead(Myself,@2)		
+//		SetGlobal("p5f_lv","GLOBAL",3)
+//		SetGlobal("p5f_spell","GLOBAL",1)
+//		Startdialog("PFF_LV",Myself)
+//		Continue()
+//END
+
+//LV16给予法术
+IF	
+	!LevelLT(Myself,16)		
+	Global("p5flv16sp","GLOBAL",0)	
+	Actionlistempty()
+	CombatCounter(0)
+THEN
+	RESPONSE #100
+		SetGlobal("p5flv16sp","GLOBAL",1)
+		Actionoverride(Myself,AddSpecialAbility("P5FP803"))
+		Continue()
+END
+
+//LV18给予法术
+IF	
+	!LevelLT(Myself,18)		
+	Global("p5flv18sp","GLOBAL",0)	
+	Actionlistempty()
+	CombatCounter(0)
+THEN
+	RESPONSE #100
+		SetGlobal("p5flv18sp","GLOBAL",1)
+		Actionoverride(Myself,AddSpecialAbility("P5FP903"))
+		Continue()
+END
+
+
+//*******************
+//*****燃烬祈唤******
+//*******************
+
+
+//星火祷告
+IF	
+	Global("p5frst","GLOBAL",1)
+THEN
+	RESPONSE #100	
+//		DisplayStringHead(Player1,@2)
+		SetGlobal("p5frst","GLOBAL",0)
+		SetGlobal("p5f_sfpray","GLOBAL",1)
+		Startdialog("PFF_LV",Myself)
+		Continue()
+END
+
+//战斗中小几率给予帮助，如救助低生命值友军，给予小幅度的豁免、AC、命中等增益，或给予敌人同样的减益，1场战斗最多只触发1次
+//IF
+//  See(Nearestenemyof(Myself))
+//  Global("CastClose","LOCALS",1)
+//  !GlobalTimerNotExpired("P5Fcombat","LOCALS")
+//THEN
+//  RESPONSE #100
+//    SetGlobalTimer("P5Fcombat","LOCALS",6)
+//	SetGlobal("p5f_bless","LOCALS",1)
+//	Continue()
+//  RESPONSE #5
+//    SetGlobalTimer("P5Fcombat","LOCALS",6)
+//	SetGlobal("p5f_bless","LOCALS",1)
+//	Continue()
+//END
+

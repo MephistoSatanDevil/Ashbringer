@@ -1,0 +1,67 @@
+//*******************************
+//***********炽阳当空************
+//*每轮60尺范围给友军加炽阳之辉 *
+//*每3-6秒施法一次				*
+//*随机施放火球法术和火焰类法术	*
+//*******************************
+
+//初始化
+IF
+  Global("P5FSUNST","GLOBAL",1)
+THEN
+  RESPONSE #100
+	SetGlobal("P5FSUNST","GLOBAL",0)
+	SetGlobal("CastRd","LOCALS",1)
+END
+
+//炽阳之辉
+IF
+  !GlobalTimerNotExpired("radiance","LOCALS")
+THEN
+  RESPONSE #100
+	ForceSpellRes("P5FLP04A",Myself)
+	ForceSpellRes("P5FLP04B",Myself)
+	SetGlobalTimer("radiance","LOCALS",6)
+END
+
+//设置计时器3-6秒施法一次
+
+
+
+
+//随机法术
+IF
+  See(Nearestenemyof(Myself))
+  !GlobalTimerNotExpired("delay","LOCALS")
+THEN
+  RESPONSE #100
+    ForceSpellRes("P5FLP04C",Nearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #100
+    ForceSpellRes("P5FLP04C",ThirdNearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #100
+    ForceSpellRes("P5FLP04C",SixthNearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #100
+    ForceSpellRes("P5FLP04D",Nearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #75
+    ForceSpellRes("P5FLP04D",Nearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",ThirdNearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #50
+    ForceSpellRes("P5FLP04D",Nearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",ThirdNearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",FifthNearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #20
+    ForceSpellRes("P5FLP04D",Nearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",ThirdNearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",FifthNearestenemyof(Myself))
+	ForceSpellRes("P5FLP04D",TenthNearestenemyof(Myself))
+    SetGlobalTimer("delay","LOCALS",6)
+  RESPONSE #100
+    ForceSpellRes("P5FLP04E",Myself)
+	SetGlobalTimer("delay","LOCALS",6)
+END
